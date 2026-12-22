@@ -15,3 +15,13 @@ updates:
       default-days: 5
     labels:
       - "dependencies"
+    groups:
+      actions:
+        patterns:
+          - "actions/*"
+          - "azure/*"
+          - "docker/*"
+          - "sigstore/*"
+      helm:
+        patterns:
+          - "helm/*"

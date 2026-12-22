@@ -1,1 +1,1 @@
-- feat: magic dns
+- update ghcr.io/juanfont/headscale (v0.29.7 → v0.29.8)

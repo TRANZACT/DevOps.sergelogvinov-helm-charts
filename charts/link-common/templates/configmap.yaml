@@ -5,6 +5,17 @@ metadata:
   labels:
     {{- include "link-common.labels" . | nindent 4 }}
 data:
+  entrypoint.sh: |
+    #!/bin/sh
+
+    {{- if and .Values.tailscale.enabled .Values.tailscale.tailscaleIP }}
+    # Create service interface
+    ip link add dummy0 type dummy
+    ip link set dummy0 mtu {{ default 1280 .Values.tailscale.tailscaleMTU }}
+    ip address add {{ .Values.tailscale.tailscaleIP }}/32 dev dummy0
+    ip link set dummy0 up
+    {{- end }}
+
   haproxy.sh: |
     #!/bin/sh
     set -e
@@ -68,7 +79,7 @@ data:
     {{- if .Values.wireguard.enabled }}
     frontend wireguard-health
       mode http
-      bind *:51820
+      bind [::]:51820
       http-request return status 200
       maxconn 16
     {{- end }}
@@ -76,7 +87,7 @@ data:
     # services
     {{- range $key, $value := .Values.service.ports }}
     frontend {{ .name }}
-      bind *:{{ .port }} mss {{ default 1280 (sub $.Values.wireguard.wireguardMTU 120) }}{{ if $value.tls }} ssl verify required crt /run/server.pem ca-file /etc/ssl/tlscerts/ca.crt{{ end }}
+      bind [::]:{{ .port }} mss {{ default 1280 (sub $.Values.wireguard.wireguardMTU 120) }}{{ if $value.tls }} ssl verify required crt /run/server.pem ca-file /etc/ssl/tlscerts/ca.crt{{ end }}
       option clitcpka
       use_backend {{ .name }}-backend
       filter bwlim-in  incoming-limit default-limit {{ .limit | default 1 }}m default-period 1s
@@ -91,6 +102,8 @@ data:
       server {{ .name }} {{ .backend }} resolvers clusterdns
     {{- end }}
 
+  {{- if .Values.wireguard.enabled }}
   wireguard.sh: |
     #!/bin/sh
     wg-quick up /etc/wireguard/wg0.conf
+  {{- end }}

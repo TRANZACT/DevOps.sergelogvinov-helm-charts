@@ -1,1 +1,1 @@
-- update clickhouse/clickhouse-keeper (26.5.3 → 26.5.5)
+- fix(container): empty securityContext

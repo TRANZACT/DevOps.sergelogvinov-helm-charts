@@ -1,1 +1,1 @@
-- update oliver006/redis_exporter (v1.84.0 → v1.86.0)
+- update oliver006/redis_exporter (v1.97.0 → v1.99.0)

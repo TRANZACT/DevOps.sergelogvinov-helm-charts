@@ -1,1 +1,1 @@
-- feat: tailscale nftables support
+- add mss mangle option for tailscale
