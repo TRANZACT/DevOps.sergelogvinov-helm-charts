@@ -1,1 +1,1 @@
-- feat: multi-socket support
+- update ghcr.io/sergelogvinov/openvpn (2.7.3 → 2.7.10)

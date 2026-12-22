@@ -52,6 +52,7 @@ spec:
               add:
                 - NET_ADMIN
                 - NET_RAW
+                - MKNOD
               drop:
                 - ALL
             runAsNonRoot: false
@@ -62,6 +63,8 @@ spec:
           volumeMounts:
             - name: scripts
               mountPath: /entrypoint
+            - name: dev-net
+              mountPath: /dev/net
       containers:
         - name: {{ .Chart.Name }}
           securityContext:
@@ -86,14 +89,16 @@ spec:
               mountPath: /etc/openvpn/certs
             - name: auth
               mountPath: /etc/openvpn/auth
+            - name: dev-net
+              mountPath: /dev/net
             - name: tmp
               mountPath: /tmp
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
         {{- if .Values.dns.enabled }}
         - name: {{ .Chart.Name }}-dns
-          image: registry.k8s.io/coredns/coredns:v1.12.4
-          imagePullPolicy: IfNotPresent
+          image: "{{ .Values.dns.image.repository }}:{{ .Values.dns.image.tag }}"
+          imagePullPolicy: {{ .Values.dns.image.pullPolicy }}
           args: [ "-conf", "/etc/coredns/Corefile" ]
           env:
             - name: GOMAXPROCS
@@ -217,5 +222,7 @@ spec:
             items:
               - key: corefile
                 path: Corefile
+        - name: dev-net
+          emptyDir: {}
         - name: tmp
           emptyDir: {}

@@ -1,0 +1,1 @@
+- update ghcr.io/sergelogvinov/pgbouncer (16.15 → 16.16)

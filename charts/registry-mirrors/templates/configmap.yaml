@@ -7,16 +7,17 @@ metadata:
 data:
   config.json: |-
     {
-      "distSpecVersion": "1.1.0",
+      "distSpecVersion": "1.1.1",
       "storage": {
         "rootDirectory": "/var/lib/registry",
         "commit": true,
-        "gc": true,
-        "gcDelay": "1h",
-        "gcInterval": "12h"
+        "gc": false,
+        "gcDelay": "0",
+        "gcInterval": "0"
       },
       "http": {
-        "address": "0.0.0.0", "port": "8080"
+        "address": "0.0.0.0", "port": "8080",
+        "compat": ["docker2s2"]
       },
       "log": { "level": "warn" },
       "extensions": {
@@ -36,8 +37,9 @@ data:
               "tlsVerify": true,
               "onDemand": true,
               "maxRetries": 3,
-              "retryDelay": "15m",
+              "retryDelay": "1m",
               "onlySigned": false,
+              "syncTimeout": "1m",
               "content": [
                 {
                   "prefix": "**",
@@ -51,8 +53,9 @@ data:
               "tlsVerify": true,
               "onDemand": true,
               "maxRetries": 3,
-              "retryDelay": "15m",
+              "retryDelay": "5s",
               "onlySigned": false,
+              "syncTimeout": "5m",
               "content": [
                 {
                   "prefix": "library/**",

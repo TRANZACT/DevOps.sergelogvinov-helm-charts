@@ -1,6 +1,6 @@
 # link-common
 
-![Version: 0.4.4](https://img.shields.io/badge/Version-0.4.4-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.8.6-alpine3.19](https://img.shields.io/badge/AppVersion-2.8.6--alpine3.19-informational?style=flat-square)
+![Version: 0.6.1](https://img.shields.io/badge/Version-0.6.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.8.6-alpine3.19](https://img.shields.io/badge/AppVersion-2.8.6--alpine3.19-informational?style=flat-square)
 
 Simple vpn-p2p-link service
 
@@ -85,6 +85,17 @@ wireguard:
 | wireguard.metrics.image.repository | string | `"mindflavor/prometheus-wireguard-exporter"` |  |
 | wireguard.metrics.image.pullPolicy | string | `"IfNotPresent"` |  |
 | wireguard.metrics.image.tag | string | `"3.6.6"` |  |
+| tailscale.enabled | bool | `false` |  |
+| tailscale.image.repository | string | `"ghcr.io/sergelogvinov/tailscale"` |  |
+| tailscale.image.pullPolicy | string | `"IfNotPresent"` |  |
+| tailscale.image.tag | string | `"1.104.7"` |  |
+| tailscale.tailscaleIP | string | `nil` |  |
+| tailscale.tailscaleMTU | int | `1500` |  |
+| tailscale.envsSecrets | object | `{}` |  |
+| tailscale.envs | object | `{}` |  |
+| tailscale.tailscalePort | string | `nil` | Tailscale incoming port. uses as container hostPort. |
+| tailscale.securityContext | object | `{"capabilities":{"add":["NET_ADMIN","NET_RAW","MKNOD","SETUID","SETGID"],"drop":["ALL"]},"privileged":false,"readOnlyRootFilesystem":true,"runAsNonRoot":false,"runAsUser":0,"seccompProfile":{"type":"RuntimeDefault"}}` | Container Security Context. ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-pod |
+| tailscale.resources | object | `{"limits":{"cpu":1,"memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}` | Resource requests and limits. ref: https://kubernetes.io/docs/user-guide/compute-resources/ |
 | resources | object | `{"limits":{"cpu":"100m","memory":"64Mi"},"requests":{"cpu":"50m","memory":"32Mi"}}` | Resource requests and limits. ref: https://kubernetes.io/docs/user-guide/compute-resources/ |
 | networkPolicy.enabled | bool | `false` | Enable creation of NetworkPolicy resources ref: https://kubernetes.io/docs/concepts/services-networking/network-policies/ |
 | networkPolicy.allowExternal | bool | `false` | Allow traffic from outside |

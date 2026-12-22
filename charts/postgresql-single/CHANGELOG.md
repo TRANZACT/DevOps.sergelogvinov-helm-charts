@@ -1,1 +1,1 @@
-- feat: disable connection logs
+- update ghcr.io/sergelogvinov/postgresql (16.15 → 16.16)
